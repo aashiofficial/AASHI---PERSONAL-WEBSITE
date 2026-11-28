@@ -95,8 +95,14 @@ export const projects: Project[] = [
       { src: null, caption: "Item intake — add a screenshot" },
       { src: null, caption: "Recommended route — add a screenshot" },
     ],
-    github: null,
-    demo: null,
+    github: {
+      label: "GitHub repository",
+      href: "https://github.com/aashiofficial/reroute",
+    },
+    demo: {
+      label: "Open the ReRoute app",
+      href: "https://reroute-liard.vercel.app/",
+    },
     status: "Concept and working prototype",
   },
   {
@@ -160,7 +166,10 @@ export const projects: Project[] = [
       { src: null, caption: "Analysis view — add a screenshot" },
       { src: null, caption: "Findings report — add a screenshot" },
     ],
-    github: null,
+    github: {
+      label: "GitHub repository",
+      href: "https://github.com/aashiofficial/InjectMeNot",
+    },
     demo: null,
     status: "Working prototype",
   },
@@ -225,7 +234,10 @@ export const projects: Project[] = [
       { src: null, caption: "Guided questions — add a screenshot" },
       { src: null, caption: "Career directions — add a screenshot" },
     ],
-    github: null,
+    github: {
+      label: "GitHub repository",
+      href: "https://github.com/aashiofficial/Future-Path",
+    },
     demo: null,
     status: "Concept and early prototype",
   },

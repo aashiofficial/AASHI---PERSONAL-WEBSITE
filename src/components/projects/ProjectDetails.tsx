@@ -12,6 +12,39 @@ export default function ProjectDetails({ project }: { project: Project }) {
       </h2>
       <p className={s.modalTagline}>{project.tagline}</p>
 
+      {(project.github || project.demo) && (
+        <div className={s.projectActions}>
+          {project.github && (
+            <a
+              className={s.action}
+              href={project.github.href}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <span className={s.actionIcon} aria-hidden="true">
+                ◈
+              </span>
+              {project.github.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {project.demo && (
+            <a
+              className={`${s.action} ${s.actionLive}`}
+              href={project.demo.href}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <span className={s.actionIcon} aria-hidden="true">
+                ◉
+              </span>
+              {project.demo.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      )}
+
       <div className={s.metaRow}>
         <span>
           <strong>Status</strong> {project.status}
@@ -66,23 +99,21 @@ export default function ProjectDetails({ project }: { project: Project }) {
         </ol>
       </section>
 
-      <section className={s.section}>
-        <h3 className={s.sectionTitle}>Screenshots</h3>
-        <div className={s.shotGrid}>
-          {project.screenshots.map((shot) => (
-            <div className={s.shot} key={shot.caption}>
-              {shot.src ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={shot.src} alt={shot.caption} loading="lazy" />
-              ) : (
-                <span className={s.shotEmpty}>
-                  <span>{shot.caption}</span>
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+      {project.screenshots.some((shot) => shot.src) && (
+        <section className={s.section}>
+          <h3 className={s.sectionTitle}>Screenshots</h3>
+          <div className={s.shotGrid}>
+            {project.screenshots.map((shot) =>
+              shot.src ? (
+                <div className={s.shot} key={shot.caption}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={shot.src} alt={shot.caption} loading="lazy" />
+                </div>
+              ) : null
+            )}
+          </div>
+        </section>
+      )}
 
       <section className={s.section}>
         <h3 className={s.sectionTitle}>Challenges</h3>
@@ -101,37 +132,6 @@ export default function ProjectDetails({ project }: { project: Project }) {
           ))}
         </ul>
       </section>
-
-      <div className={s.links}>
-        {project.github ? (
-          <a
-            className={s.link}
-            href={project.github.href}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            {project.github.label} <span aria-hidden="true">↗</span>
-          </a>
-        ) : (
-          <span className={s.linkMuted}>Repository link — to be added</span>
-        )}
-        {project.demo ? (
-          <a
-            className={s.link}
-            href={project.demo.href}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            {project.demo.label} <span aria-hidden="true">↗</span>
-          </a>
-        ) : (
-          <span className={s.linkMuted}>Live demo — not yet published</span>
-        )}
-      </div>
-
-      <p className={s.modalFooter}>
-        Project copy lives in <code>src/data/projects.ts</code>.
-      </p>
     </>
   );
 }

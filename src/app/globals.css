@@ -40,6 +40,24 @@ body {
   overflow-x: hidden;
 }
 
+/* Inertial scrolling (Lenis) — the wrapper owns the scroll, not the browser */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 body.modal-open {
   overflow: hidden;
 }

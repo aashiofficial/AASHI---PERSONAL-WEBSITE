@@ -1365,6 +1365,52 @@
   color: rgba(232, 206, 148, 0.9);
 }
 
+/* Primary project links — the first thing a reader wants from a project page */
+.projectActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 22px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  background: rgba(201, 164, 92, 0.07);
+  color: var(--gold-bright);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.action:hover,
+.action:focus-visible {
+  background: rgba(201, 164, 92, 0.18);
+  border-color: var(--gold-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -14px rgba(201, 164, 92, 0.75);
+}
+
+.actionLive {
+  color: #f6e8c9;
+  border-color: rgba(232, 206, 148, 0.6);
+  background: rgba(232, 206, 148, 0.1);
+}
+
+.actionIcon {
+  font-size: 9px;
+  opacity: 0.8;
+}
+
 .metaRow {
   display: flex;
   flex-wrap: wrap;

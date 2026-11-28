@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import s from "@/styles/experience.module.css";
 import { getProject, type ProjectId } from "@/data/projects";
 import ProjectDetails from "./ProjectDetails";
+import { lockScroll } from "@/lib/smoothScroll";
 
 type ProjectModalProps = {
   projectId: ProjectId | null;
@@ -28,6 +29,7 @@ export default function ProjectModal({
 
     const previous = document.activeElement as HTMLElement | null;
     document.body.classList.add("modal-open");
+    lockScroll(true);
     closeRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -61,6 +63,7 @@ export default function ProjectModal({
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.classList.remove("modal-open");
+      lockScroll(false);
       previous?.focus?.();
     };
   }, [project]);
@@ -88,7 +91,7 @@ export default function ProjectModal({
         <span aria-hidden="true">✕</span>
       </button>
 
-      <div className={s.modalCard}>
+      <div className={s.modalCard} data-lenis-prevent>
         <ProjectDetails project={project} />
       </div>
     </div>

@@ -44,6 +44,9 @@ export function buildJourney(
   options: JourneyOptions
 ): Journey | null {
   gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+  // Mobile browsers resize the viewport when the URL bar slides away; without
+  // this the whole timeline refreshes mid-scroll and the frame jumps.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   const el = (name: string) =>
     stage.querySelector<HTMLElement>(`[data-el="${name}"]`);
@@ -141,7 +144,7 @@ export function buildJourney(
         trigger: scroller,
         start: 0,
         end: () => Math.max(1, scroller.offsetHeight - window.innerHeight),
-        scrub: 0.9,
+        scrub: 0.75,
         invalidateOnRefresh: true,
         onRefresh: () => {
           gsap.set(doorFrame, { x: doorPan() });
@@ -311,10 +314,12 @@ export function buildJourney(
     // cross-fade would read as a double exposure.
     timeline.to(library, { autoAlpha: 0, duration: 2.2, ease: "power2.in" }, 95.4);
     gsap.set(shelfFrame, { transformOrigin: "50% 50%" });
+    // Scale only: animating a blur filter on a full-screen image forces a
+    // repaint of the whole layer on every frame of the scrub.
     timeline.fromTo(
       shelfFrame,
-      { scale: 1.15, filter: "blur(1.6px)" },
-      { scale: 1, filter: "blur(0px)", duration: 4.1, ease: "power2.out" },
+      { scale: 1.14 },
+      { scale: 1, duration: 4.1, ease: "power2.out" },
       95.4
     );
     // The blurred room behind drifts in more slowly than the shelf itself, so

@@ -11,6 +11,11 @@ import {
 import type { ProjectId } from "@/data/projects";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
+import {
+  scrollToY,
+  startSmoothScroll,
+  stopSmoothScroll,
+} from "@/lib/smoothScroll";
 import GardenScene from "./scenes/GardenScene";
 import ShaftScene from "./scenes/ShaftScene";
 import DoorScene from "./scenes/DoorScene";
@@ -83,6 +88,13 @@ export default function Experience() {
     };
   }, []);
 
+  /* ---------- Inertial scrolling (skip when motion is reduced) ---------- */
+  useEffect(() => {
+    if (!loaded || reduced !== false) return;
+    startSmoothScroll();
+    return () => stopSmoothScroll();
+  }, [loaded, reduced]);
+
   /* ---------- Build the scroll-driven journey ---------- */
   useEffect(() => {
     if (!loaded || reduced !== false || !stageRef.current || !trackRef.current)
@@ -123,24 +135,14 @@ export default function Experience() {
     const trigger = journeyRef.current?.trigger;
     if (!trigger || trigger.progress >= 0.8) return;
 
-    gsap.to(window, {
-      scrollTo: {
-        y: trigger.start + (trigger.end - trigger.start) * 0.815,
-      },
-      duration: 2.6,
-      delay: 0.55,
-      ease: "power2.inOut",
-    });
+    const target = trigger.start + (trigger.end - trigger.start) * 0.815;
+    gsap.delayedCall(0.55, () => scrollToY(target, 2.6));
   }, []);
 
   const jumpTo = useCallback((fraction: number) => {
     const trigger = journeyRef.current?.trigger;
     if (!trigger) return;
-    gsap.to(window, {
-      scrollTo: { y: trigger.start + (trigger.end - trigger.start) * fraction },
-      duration: 1.6,
-      ease: "power2.inOut",
-    });
+    scrollToY(trigger.start + (trigger.end - trigger.start) * fraction, 1.8);
   }, []);
 
   const closeProject = useCallback(() => setActiveProject(null), []);
