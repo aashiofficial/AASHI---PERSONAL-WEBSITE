@@ -7,17 +7,19 @@ export default function GardenScene() {
     <div className={`${s.layer} ${s.gardenLayer}`} data-layer="garden">
       <div className={s.gardenViewport}>
         <div className={s.gardenFrame} data-el="gardenFrame">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/garden.webp"
-            width={1600}
-            height={900}
-            alt="A colossal cherry blossom tree at sunset, its trunk opening into a glowing arched doorway at the top of mossy stone steps, with a solarpunk city, wind turbines and a waterfall beyond."
-            fetchPriority="high"
-            decoding="async"
-          />
-          <div className={s.gardenShade} aria-hidden="true" />
-          <div className={s.portal} data-el="portal" aria-hidden="true" />
+          <div className={s.gardenCam}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/garden.webp"
+              width={1600}
+              height={900}
+              alt="A colossal cherry blossom tree at sunset, its trunk opening into a glowing arched doorway at the top of mossy stone steps, with a solarpunk city, wind turbines and a waterfall beyond."
+              fetchPriority="high"
+              decoding="async"
+            />
+            <div className={s.gardenShade} aria-hidden="true" />
+            <div className={s.portal} data-el="portal" aria-hidden="true" />
+          </div>
         </div>
       </div>
 

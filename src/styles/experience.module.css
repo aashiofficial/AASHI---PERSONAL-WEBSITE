@@ -95,6 +95,29 @@
   }
 }
 
+/* A single slow float under every scene: the camera is handheld, not bolted
+   down, so a still photo never sits completely still on screen. */
+.cam {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  animation: cameraFloat 28s ease-in-out infinite alternate;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+@keyframes cameraFloat {
+  0% {
+    transform: translate3d(-0.2%, 0.14%, 0) scale(1.012);
+  }
+  50% {
+    transform: translate3d(0.16%, -0.1%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(0.26%, -0.22%, 0) scale(1.014);
+  }
+}
+
 /* ============================================================
    I · The garden
    ============================================================ */
@@ -125,6 +148,25 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Each shot has its own drift, slower and larger than the shared float, so the
+   artwork keeps moving while the scroll is parked. */
+.gardenCam {
+  position: absolute;
+  inset: 0;
+  animation: gardenDrift 42s ease-in-out infinite alternate;
+  transform-origin: 46% 52%;
+  will-change: transform;
+}
+
+@keyframes gardenDrift {
+  from {
+    transform: scale(1.02) translate3d(0.4%, 0.5%, 0);
+  }
+  to {
+    transform: scale(1.065) translate3d(-0.7%, -0.6%, 0);
+  }
 }
 
 .gardenShade {
@@ -247,6 +289,23 @@
   object-fit: cover;
 }
 
+.shaftCam {
+  position: absolute;
+  inset: 0;
+  animation: shaftDrift 32s ease-in-out infinite alternate;
+  transform-origin: 50% 64%;
+  will-change: transform;
+}
+
+@keyframes shaftDrift {
+  from {
+    transform: scale(1.03) translate3d(0.5%, 0.4%, 0) rotate(0.12deg);
+  }
+  to {
+    transform: scale(1.08) translate3d(-0.6%, -0.5%, 0) rotate(-0.16deg);
+  }
+}
+
 .shaftShade {
   position: absolute;
   inset: 0;
@@ -296,6 +355,23 @@
   width: max(100vw, min(calc(100svh * 1.7917), calc(100vw / 0.56)));
   aspect-ratio: 1600 / 893;
   will-change: transform;
+}
+
+.doorCam {
+  position: absolute;
+  inset: 0;
+  animation: doorDrift 36s ease-in-out infinite alternate;
+  transform-origin: 51% 52%;
+  will-change: transform;
+}
+
+@keyframes doorDrift {
+  from {
+    transform: scale(1.012) translate3d(-0.25%, 0.2%, 0);
+  }
+  to {
+    transform: scale(1.045) translate3d(0.3%, -0.3%, 0);
+  }
 }
 
 .doorArt {
@@ -657,6 +733,25 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Books, glows and hit areas all live inside this wrapper, so the drift moves
+   the whole shelf together and the click targets stay on their volumes. */
+.shelfCam {
+  position: absolute;
+  inset: 0;
+  animation: shelfDrift 34s ease-in-out infinite alternate;
+  transform-origin: 50% 54%;
+  will-change: transform;
+}
+
+@keyframes shelfDrift {
+  from {
+    transform: scale(1.012) translate3d(-0.2%, 0.15%, 0);
+  }
+  to {
+    transform: scale(1.042) translate3d(0.25%, -0.25%, 0);
+  }
 }
 
 .shelfHint {

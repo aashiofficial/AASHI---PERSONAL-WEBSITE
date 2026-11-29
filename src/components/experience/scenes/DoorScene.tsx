@@ -24,6 +24,7 @@ export default function DoorScene({
 
       <div className={s.doorViewport}>
         <div className={s.doorFrame} data-el="doorFrame">
+          <div className={s.doorCam}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className={s.doorArt}
@@ -85,6 +86,7 @@ export default function DoorScene({
               </span>
             </span>
           </button>
+          </div>
         </div>
       </div>
 

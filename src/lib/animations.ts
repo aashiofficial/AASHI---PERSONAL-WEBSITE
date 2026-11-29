@@ -224,33 +224,51 @@ export function buildJourney(
       26
     );
     timeline.to(portal, { scale: 2.4, duration: 6, ease: "power2.in" }, 33);
-    timeline.to(blackout, { autoAlpha: 1, duration: 5, ease: "power2.in" }, 36);
     timeline.to(garden, { autoAlpha: 0, duration: 4, ease: "power1.inOut" }, 40);
 
     /* ---------- II. The descent ---------- */
+    // The doorway's own light carries the hand-off: the frame blooms white while
+    // the shaft surfaces underneath, so there is no black hole between shots.
+    timeline.to(flash, { autoAlpha: 0.92, duration: 3, ease: "power2.in" }, 38.5);
+    timeline.to(flash, { autoAlpha: 0, duration: 5.5, ease: "power2.out" }, 42);
     timeline.fromTo(
       shaft,
       { autoAlpha: 0 },
-      { autoAlpha: 1, duration: 8, ease: "power1.inOut" },
-      42
+      { autoAlpha: 1, duration: 7, ease: "power1.inOut" },
+      40.5
     );
-    timeline.to(blackout, { autoAlpha: 0, duration: 6, ease: "power2.out" }, 45);
 
-    // Fall into the shaft: scale into the vortex with a slow spiral.
-    timeline.to(shaftFrame, { scale: () => (mobile ? 2.2 : 2.7), duration: 21 }, 45);
-    timeline.to(shaftFrame, { rotate: mobile ? -4 : -7, duration: 21 }, 45);
-    timeline.to(shaftShade, { opacity: 1, duration: 21 }, 45);
+    // Fall into the shaft: scale into the vortex with a slow spiral. An ease-in
+    // start is what makes the fall read as weight rather than a linear zoom.
+    timeline.fromTo(
+      shaftFrame,
+      { scale: 1 },
+      { scale: () => (mobile ? 2.2 : 2.7), duration: 23, ease: "power1.in" },
+      43
+    );
+    timeline.fromTo(
+      shaftFrame,
+      { rotate: 0 },
+      { rotate: mobile ? -4 : -7, duration: 23, ease: "sine.inOut" },
+      43
+    );
+    timeline.to(shaftShade, { opacity: 1, duration: 23 }, 43);
 
     /* ---------- III. The chamber door ---------- */
     // A soft dip through black here: the shaft and the door are visually
     // unrelated shots, so a hard cross-dissolve reads as a double exposure.
     timeline.to(shaft, { autoAlpha: 0, duration: 7, ease: "power1.inOut" }, 64);
-    timeline.to(blackout, { autoAlpha: 1, duration: 4.5, ease: "power2.in" }, 66);
+    // Never full black, and the dip is over before the door is fully lit: the
+    // frame brightens in one direction only, so there is no brightness wobble.
+    timeline.to(blackout, { autoAlpha: 0.6, duration: 4, ease: "power2.in" }, 65.5);
+    timeline.to(blackout, { autoAlpha: 0, duration: 6, ease: "power2.out" }, 69.5);
+    // The door starts surfacing while the shaft is still leaving, so the dip
+    // between the two shots is a slow emergence rather than a black gap.
     timeline.fromTo(
       door,
       { autoAlpha: 0 },
       { autoAlpha: 1, duration: 9, ease: "power1.inOut" },
-      67.5
+      64.5
     );
     // A slow walk-up that keeps the whole composition — plaque included — in
     // shot, then one committed push once the leaves are open.
@@ -269,7 +287,19 @@ export function buildJourney(
       { scale: () => (mobile ? 1.72 : 2), duration: 9, ease: "power2.in" },
       80
     );
-    timeline.to(blackout, { autoAlpha: 0, duration: 5.5, ease: "power2.out" }, 70.5);
+    // The camera keeps rising as the leaves swing, so the doorway grows past
+    // the viewer instead of sliding flat into it.
+    timeline.fromTo(
+      doorFrame,
+      { y: 0 },
+      {
+        y: () => -Math.min(window.innerHeight * 0.028, 34),
+        duration: 22,
+        ease: "power1.in",
+      },
+      66.5
+    );
+
 
     /* ---------- IV. The library ---------- */
     // Passing through the doorway: warm light floods the frame, and the hall is
@@ -286,8 +316,8 @@ export function buildJourney(
     );
     timeline.fromTo(
       libraryFrame,
-      { scale: 1.18 },
-      { scale: 1, duration: 5.5, ease: "power2.out" },
+      { scale: 1.18, y: 26 },
+      { scale: 1, y: 0, duration: 5.5, ease: "power2.out" },
       86.5
     );
     timeline.to(flash, { autoAlpha: 0, duration: 4.5, ease: "power2.out" }, 87);
@@ -298,6 +328,11 @@ export function buildJourney(
     timeline.to(
       libraryFrame,
       { scale: () => (mobile ? 1.72 : 1.95), duration: 9, ease: "power1.in" },
+      91.5
+    );
+    timeline.to(
+      libraryFrame,
+      { y: () => -Math.min(window.innerHeight * 0.03, 38), duration: 9, ease: "power1.in" },
       91.5
     );
 
@@ -318,8 +353,8 @@ export function buildJourney(
     // repaint of the whole layer on every frame of the scrub.
     timeline.fromTo(
       shelfFrame,
-      { scale: 1.14 },
-      { scale: 1, duration: 4.1, ease: "power2.out" },
+      { scale: 1.14, y: 14 },
+      { scale: 1, y: 0, duration: 4.1, ease: "power2.out" },
       95.4
     );
     // The blurred room behind drifts in more slowly than the shelf itself, so

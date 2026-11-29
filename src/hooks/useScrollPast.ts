@@ -3,11 +3,14 @@
 import { useEffect, useState } from "react";
 
 /**
- * Fractional page scroll progress (0 → 1), throttled to one update per frame.
- * Used only for lightweight chrome such as the scroll hint and skip link.
+ * True once the page has scrolled past a fraction of its scrollable height.
+ *
+ * The chrome only needs a yes/no answer, so this deliberately stores a boolean
+ * instead of the raw progress: a per-frame number would re-render every scene
+ * layer on every frame of the scrub and cost the animation its smoothness.
  */
-export function useScrollProgress() {
-  const [progress, setProgress] = useState(0);
+export function useScrollPast(threshold = 0.008) {
+  const [past, setPast] = useState(false);
 
   useEffect(() => {
     let frame = 0;
@@ -15,7 +18,8 @@ export function useScrollProgress() {
     const read = () => {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+      const progress = max > 0 ? window.scrollY / max : 0;
+      setPast(progress > threshold);
     };
 
     const onScroll = () => {
@@ -32,7 +36,7 @@ export function useScrollProgress() {
       window.removeEventListener("resize", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [threshold]);
 
-  return progress;
+  return past;
 }

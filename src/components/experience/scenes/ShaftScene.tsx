@@ -9,15 +9,17 @@ export default function ShaftScene() {
 
       <div className={s.shaftViewport}>
         <div className={s.shaftFrame} data-el="shaftFrame">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/shaft.webp"
-            width={1600}
-            height={900}
-            alt="Looking down a spiralling brick drainage shaft, its curved walls hung with vintage posters, framed illustrations and warm lanterns, with ivy growing between the bricks."
-            loading="lazy"
-            decoding="async"
-          />
+          <div className={s.shaftCam}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/shaft.webp"
+              width={1600}
+              height={900}
+              alt="Looking down a spiralling brick drainage shaft, its curved walls hung with vintage posters, framed illustrations and warm lanterns, with ivy growing between the bricks."
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
 

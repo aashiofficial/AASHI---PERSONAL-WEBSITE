@@ -10,7 +10,7 @@ import {
 } from "@/lib/animations";
 import type { ProjectId } from "@/data/projects";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { useScrollPast } from "@/hooks/useScrollPast";
 import {
   scrollToY,
   startSmoothScroll,
@@ -38,7 +38,7 @@ const IMAGES = [
 
 export default function Experience() {
   const reduced = useReducedMotion();
-  const scrollProgress = useScrollProgress();
+  const scrolledIn = useScrollPast(0.008);
 
   const [loaded, setLoaded] = useState(false);
   const [loadProgress, setLoadProgress] = useState(0);
@@ -157,6 +157,9 @@ export default function Experience() {
         <div className={s.root}>
           <div className={s.journey} ref={trackRef}>
             <div className={s.stage} ref={stageRef}>
+            {/* One slow handheld float for the whole journey, so the camera is
+                never perfectly still while a scene is on screen. */}
+            <div className={s.cam}>
             <GardenScene />
             <ShaftScene />
             <DoorScene
@@ -169,6 +172,7 @@ export default function Experience() {
               onSelect={setActiveProject}
               interactive={shelfReady}
             />
+            </div>
             <div
               className={s.blackout}
               data-el="blackout"
@@ -187,7 +191,7 @@ export default function Experience() {
           <ProgressRail
             scene={scene}
             onJump={jumpTo}
-            visible={scrollProgress > 0.008}
+            visible={scrolledIn}
           />
           <p className={s.caption} key={scene}>
             {SCENE_MARKS[scene].caption}

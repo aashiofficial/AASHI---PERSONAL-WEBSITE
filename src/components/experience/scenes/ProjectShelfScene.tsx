@@ -38,6 +38,7 @@ export default function ProjectShelfScene({
           data-el="shelfFrame"
           style={{ pointerEvents: interactive ? "auto" : "none" }}
         >
+          <div className={s.shelfCam}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/bookshelf.webp"
@@ -72,6 +73,7 @@ export default function ProjectShelfScene({
           <p className={s.shelfHint}>
             {interactive ? "Choose a volume" : "Three volumes, recently bound"}
           </p>
+          </div>
         </div>
       </div>
 
