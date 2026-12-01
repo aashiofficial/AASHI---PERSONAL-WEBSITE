@@ -62,6 +62,12 @@ body.modal-open {
   overflow: hidden;
 }
 
+/* The glass introduction holds the page still until it is dismissed. */
+html.introLocked,
+html.introLocked body {
+  overflow: hidden;
+}
+
 img {
   -webkit-user-drag: none;
   user-select: none;

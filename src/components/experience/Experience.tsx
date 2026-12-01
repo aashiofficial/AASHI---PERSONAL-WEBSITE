@@ -22,6 +22,8 @@ import DoorScene from "./scenes/DoorScene";
 import LibraryScene from "./scenes/LibraryScene";
 import ProjectShelfScene from "./scenes/ProjectShelfScene";
 import StaticJourney from "./StaticJourney";
+import GlassIntro from "@/components/intro/GlassIntro";
+import VintageRadio from "@/components/radio/VintageRadio";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 import TopBar from "@/components/ui/TopBar";
 import ProgressRail from "@/components/ui/ProgressRail";
@@ -41,6 +43,7 @@ export default function Experience() {
   const scrolledIn = useScrollPast(0.008);
 
   const [loaded, setLoaded] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
   const [loadProgress, setLoadProgress] = useState(0);
   const [scene, setScene] = useState(0);
   const [doorOpen, setDoorOpen] = useState(false);
@@ -89,11 +92,13 @@ export default function Experience() {
   }, []);
 
   /* ---------- Inertial scrolling (skip when motion is reduced) ---------- */
+  // The journey only starts moving once the glass pane has been cleared, so
+  // the intro can never fight the scroller for the page.
   useEffect(() => {
-    if (!loaded || reduced !== false) return;
+    if (!loaded || reduced !== false || !introDone) return;
     startSmoothScroll();
     return () => stopSmoothScroll();
-  }, [loaded, reduced]);
+  }, [loaded, reduced, introDone]);
 
   /* ---------- Build the scroll-driven journey ---------- */
   useEffect(() => {
@@ -151,6 +156,13 @@ export default function Experience() {
     <>
       <LoadingScreen done={loaded} progress={loadProgress} />
 
+      {loaded && !introDone ? (
+        <GlassIntro
+          reduced={reduced === true}
+          onDone={() => setIntroDone(true)}
+        />
+      ) : null}
+
       {reduced === null ? null : reduced ? (
         <StaticJourney onSelect={setActiveProject} />
       ) : (
@@ -200,6 +212,10 @@ export default function Experience() {
       )}
 
       <ProjectModal projectId={activeProject} onClose={closeProject} />
+
+      {/* Mounted beside the journey, never inside it: scrolling between scenes
+          cannot remount the audio or restart the song. */}
+      <VintageRadio />
     </>
   );
 }
